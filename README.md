@@ -63,4 +63,4 @@ docker run --rm -p 8080:8080 \
 curl -X POST https://host/trigger -H "X-Api-Key: <secret>"
 ```
 
-`GET /health` returns `{"status":"ok"}` and `HEAD /health` returns an empty 200 response. `POST /trigger` starts the visit. Invalid or missing API keys return 401 without launching Playwright; concurrent visits return 409. The visit flow has a 90-second total timeout.
+`GET /health` returns `{"status":"ok"}` and `HEAD /health` returns an empty 200 response. `POST /trigger` starts the visit in the background and returns `202 Accepted` immediately so callers with short HTTP timeouts do not cancel the run. Invalid or missing API keys return 401 without launching Playwright; concurrent visits return 409. The background visit flow has a 90-second total timeout.
